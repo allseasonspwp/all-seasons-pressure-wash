@@ -454,3 +454,5 @@ footer a{color:inherit}
   .gallery-compare .before-image{width:100vw}
   .gallery-filter{font-size:.78rem}
 }
+
+h2.compact-heading{font-size:1.17em;line-height:1.2;color:var(--navy);margin:.6rem 0}.footer-grid h2.compact-heading{color:white}
