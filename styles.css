@@ -456,3 +456,9 @@ footer a{color:inherit}
 }
 
 h2.compact-heading{font-size:1.17em;line-height:1.2;color:var(--navy);margin:.6rem 0}.footer-grid h2.compact-heading{color:white}
+
+.local-guide{background:#eff7fb;color:#183654;padding:clamp(2rem,5vw,4rem) 0}
+.local-guide h2{font-size:clamp(1.35rem,3vw,2rem);line-height:1.2;color:#102e50;margin:0 0 .75rem}
+.local-guide p{max-width:74ch;line-height:1.65;margin:0 0 1rem}
+.local-guide .container>div{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem}
+.local-guide a{color:#075582;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:.35rem 0}
