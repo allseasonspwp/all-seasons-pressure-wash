@@ -178,3 +178,54 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+document.querySelectorAll('form.form').forEach(form => {
+  const details = form.querySelector('textarea');
+  const phone = form.querySelector('input[type=tel]');
+  const boxes = [...form.querySelectorAll('[name="Requested Services[]"]')];
+  const upload = form.querySelector('.photo-upload-section');
+  if (upload) {
+    const native = upload.querySelector('input[type=file]');
+    const sync = () => {
+      if (upload.querySelector('.filepond--root')) native.required = false;
+    };
+    new MutationObserver(sync).observe(upload, {childList:true, subtree:true});
+    sync();
+  }
+  function validate() {
+    const street = form.elements.namedItem('Property Address');
+    const town = form.elements.namedItem('Property town');
+    const address = street.value.trim().replace(/\s+/g,' ');
+    const road = address.replace(/^\d+[a-z]?(?:-\d+[a-z]?)?\s+/i,'').split(/,|\s+(?:apt\.?|unit|suite|#)\s*/i)[0].trim();
+    const suffix = /^(?:st|street|rd|road|dr|drive|ln|lane|ave|avenue|blvd|boulevard|way|pl|place|ct|court|cir|circle|ter|terrace|hwy|highway|pkwy|parkway|trl|trail|tpke|turnpike|route|rte|main|unknown|test|none|tbd|na)\.?$/i;
+    const complete = address !== road && /^\d+[a-z]?(?:-\d+[a-z]?)?\s+/i.test(address) &&
+      /[a-z]{2}/i.test(road) && !suffix.test(road) &&
+      (/^\S+\s+\S+/.test(road) || /^(broadway|esplanade)$/i.test(road));
+    street.setCustomValidity(address && !complete ? 'Enter the building number and full street name, for example 125 Maple Street.' : '');
+    const city = town.value.trim();
+    town.setCustomValidity(city && (!/^[a-z][a-z .’-]{2,}$/i.test(city) || !/[a-z]{3}/i.test(city) || /^(test|none|unknown|tbd|town|city|Connecticut)$/i.test(city)) ? 'Enter the full name of the property town.' : '');
+    const description = details.value.trim().replace(/\s+/g,' ');
+    const words = description.toLowerCase().match(/[a-z0-9]+(?:['’-][a-z0-9]+)*/g) || [];
+    const enough = description.length >= 25 && words.length >= 5 && new Set(words).size >= 4 && /[a-z]{3}/i.test(description);
+    details.setCustomValidity(details.value && !enough ? 'Use at least 25 characters and five words. Tell us what needs cleaning and where.' : '');
+    phone.setCustomValidity(phone.value && !/^(1)?[0-9]{10}$/.test(phone.value.replace(/[+().\s-]/g,'')) ? 'Enter a 10-digit phone number including the area code.' : '');
+    if (boxes.length) boxes[0].setCustomValidity(boxes.some(b => b.checked) ? '' : 'Choose at least one service.');
+  }
+  validate();
+  form.addEventListener('input', validate);
+  form.addEventListener('change', validate);
+  form.addEventListener('submit', e => {
+    validate();
+    if (!form.reportValidity()) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    if (!upload) return;
+    const pond = upload.querySelector('.filepond--root');
+    const count = pond ? pond.querySelectorAll('.filepond--item:not([data-filepond-item-state*="error"])').length : upload.querySelector('input[type=file]')?.files.length;
+    if (!count) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      const msg = form.querySelector('.form-message');
+      msg.textContent = 'Add at least one project photo before requesting a quote.';
+      msg.classList.add('show','error');
+      upload.scrollIntoView({block:'center'});
+    }
+  },true);
+});
