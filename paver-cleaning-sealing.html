@@ -16,7 +16,21 @@
 <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 <div class="two"><input name="Customer Name" required placeholder="Full name" aria-label="Full name" pattern=".*\S.*"><input name="Phone Number" required placeholder="Phone number" type="tel" autocomplete="tel" aria-label="Phone number"></div><input name="email" type="email" placeholder="Email" required aria-label="Email">
 <input name="Property town" autocomplete="address-level2" placeholder="Property town" required aria-label="Property town" pattern=".*\S.*"><select aria-label="Requested service" name="Requested Service" required><option value="">Select a service</option><option>House Soft Washing</option><option>Roof Cleaning</option><option>Pressure Washing</option><option>Window Cleaning</option><option>Concrete & Driveway Cleaning</option><option>Paver Restoration</option><option>Gutter Cleaning & Brightening</option><option>Solar Panel Cleaning</option><option>Rust Stain Removal</option><option>Oxidation Removal</option><option>Deck & Fence Cleaning</option><option>Graffiti Removal</option><option>Dumpster Pad Cleaning</option><option>Storefront Cleaning</option><option>HOA & Property Management</option><option>Commercial Pressure Washing</option></select>
-<input required name="Property Address" autocomplete="street-address" minlength="5" placeholder="Street address (125 Maple Street)" aria-label="Street address" pattern="\s*[0-9]+\S*\s+.*[a-zA-Z].*"><input name="ZIP code" required inputmode="numeric" autocomplete="postal-code" aria-label="Connecticut ZIP code" placeholder="CT ZIP code (06109)" pattern="06[0-9]{3}" maxlength="5" title="Enter a five-digit Connecticut ZIP code starting with 06."><p class="field-help" id="detailsHint">Describe the surface and what needs cleaning in at least 5 words and 25 characters.</p><textarea required minlength="25" aria-describedby="detailsHint" name="Project Details" aria-label="Project details" placeholder="Example: Green algae covers the back of my house."></textarea>
+<input required name="Property Address" autocomplete="street-address" minlength="5" placeholder="Street address (125 Maple Street)" aria-label="Street address" pattern="\s*[0-9]+\S*\s+.*[a-zA-Z].*"><input name="ZIP code" required inputmode="numeric" autocomplete="postal-code" aria-label="Connecticut ZIP code" placeholder="CT ZIP code (06109)" pattern="06[0-9]{3}" maxlength="5" title="Enter a five-digit Connecticut ZIP code starting with 06."><div class="photo-upload-section">
+  <label class="upload-title" for="projectPhotos">Project photos (required)</label>
+  <p class="field-help">Upload 1–5 clear photos (5 MB each or less) of the surfaces or areas you want cleaned.</p>
+  <input
+    id="projectPhotos"
+    type="file" required
+    name="attachment"
+    accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+    multiple
+    data-advanced="true"
+    data-max-files="5"
+    data-max-file-size="5MB"
+    data-content="Tap to choose photos or drag them here"
+  >
+<p class="field-help">Having trouble uploading? <a style="color:#075582;text-decoration:underline" href="sms:18602001187">Text photos and your address to 860-200-1187</a> for a quote.</p><label style="display:flex;align-items:center;gap:8px;font-size:14px;color:#183654"><input style="width:18px;height:18px;flex:none" type="checkbox" name="Photos sent by text" value="Yes">I already texted my project photos.</label></div><p class="field-help" id="detailsHint">Describe the surface and what needs cleaning in at least 5 words and 25 characters.</p><textarea required minlength="25" aria-describedby="detailsHint" name="Project Details" aria-label="Project details" placeholder="Example: Green algae covers the back of my house."></textarea><div class="form-message" role="alert" aria-live="polite"></div>
 <button class="btn full" type="submit">Request My Free Quote</button>
 <div class="note">Your request will be sent securely to All Seasons Pressure Wash LLC.</div>
 </form></div></div></section>
@@ -31,4 +45,4 @@
 </div><div class="container copyright">© 2026 All Seasons Pressure Wash LLC. All rights reserved.</div></footer>
 <div class="floating-actions"><a class="track-call" href="tel:18602001187">Call</a><a href="sms:18602001187">Text</a><a href="/contact">Quote</a></div>
 <script defer async src='https://cdn.trustindex.io/loader.js?e57200076f0c855046166ba7194'></script>
-<script src="script.js?v=44"></script></body></html>
+<script src="https://web3forms.com/client/script.js" async defer></script><script src="script.js?v=45"></script></body></html>

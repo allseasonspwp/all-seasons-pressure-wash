@@ -186,9 +186,11 @@ document.querySelectorAll('form.form').forEach(form => {
   const upload = form.querySelector('.photo-upload-section');
   if (upload) {
     const native = upload.querySelector('input[type=file]');
+    const byText = upload.querySelector('[name="Photos sent by text"]');
     const sync = () => {
-      if (upload.querySelector('.filepond--root')) native.required = false;
+      native.required = !byText?.checked && !upload.querySelector('.filepond--root');
     };
+    byText?.addEventListener('change', sync);
     new MutationObserver(sync).observe(upload, {childList:true, subtree:true});
     sync();
   }
@@ -217,13 +219,14 @@ document.querySelectorAll('form.form').forEach(form => {
   form.addEventListener('submit', e => {
     validate();
     if (!form.reportValidity()) { e.preventDefault(); e.stopImmediatePropagation(); return; }
-    if (!upload) return;
+    if (!upload || upload.querySelector('[name="Photos sent by text"]')?.checked) return;
     const pond = upload.querySelector('.filepond--root');
     const count = pond ? pond.querySelectorAll('.filepond--item:not([data-filepond-item-state*="error"])').length : upload.querySelector('input[type=file]')?.files.length;
-    if (!count) {
+    const pending = pond && [...pond.querySelectorAll('.filepond--item')].some(item => /busy|loading|processing$|error|queued/.test(item.dataset.filepondItemState || ''));
+    if (!count || pending || !pond) {
       e.preventDefault(); e.stopImmediatePropagation();
       const msg = form.querySelector('.form-message');
-      msg.textContent = 'Add at least one project photo before requesting a quote.';
+      msg.textContent = !count ? 'Add at least one project photo before requesting a quote.' : 'Wait for the upload to finish. If it fails, text your photos and address to 860-200-1187.';
       msg.classList.add('show','error');
       upload.scrollIntoView({block:'center'});
     }
