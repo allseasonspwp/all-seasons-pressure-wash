@@ -185,13 +185,16 @@ document.querySelectorAll('form.form').forEach(form => {
   const boxes = [...form.querySelectorAll('[name="Requested Services[]"]')];
   const upload = form.querySelector('.photo-upload-section');
   if (upload) {
-    const native = upload.querySelector('input[type=file]');
+
     const byText = upload.querySelector('[name="Photos sent by text"]');
     const sync = () => {
-      native.required = !byText?.checked && !upload.querySelector('.filepond--root');
+      const required = !byText?.checked && !upload.querySelector('.filepond--root');
+      for (const input of upload.querySelectorAll('input[type=file]')) {
+        if (input.required !== required) input.required = required;
+      }
     };
     byText?.addEventListener('change', sync);
-    new MutationObserver(sync).observe(upload, {childList:true, subtree:true});
+    new MutationObserver(sync).observe(upload, {childList:true, subtree:true, attributes:true, attributeFilter:['required']});
     sync();
   }
   function validate() {
