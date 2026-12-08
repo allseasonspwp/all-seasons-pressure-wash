@@ -504,3 +504,19 @@ html{scroll-padding-bottom:100px}
 @media(max-width:920px){.fleet .hero-grid,.project-estimate{grid-template-columns:minmax(0,1fr);gap:26px}.fleet .rig{grid-row:1;aspect-ratio:1.78;object-position:50% 36%}.project-estimate .quote{grid-row:1}.fleet .hero-grid{padding:18px 0 34px}.service-hub-grid{grid-template-columns:1fr}}
 
 .project-gallery{grid-template-columns:minmax(0,1fr);max-width:840px;margin-inline:auto}.project-gallery .gallery-compare{height:auto;aspect-ratio:3/4}.project-gallery .project-card{min-width:0}
+
+/* Quote forms: keep labels visible after autofill. */
+.form .quote-group{display:grid;gap:12px;margin:0;padding:0;border:0;min-width:0}
+.form .quote-group>legend{padding:0 0 10px;font-weight:850;font-size:1.1rem;color:var(--navy)}
+.form .quote-group+.quote-group{border-top:1px solid #d7e3ed;margin-top:6px}
+.form .quote-group+.quote-group>legend{float:left;width:100%;padding:16px 0 0}
+.form .quote-label{display:grid;gap:5px;min-width:0;color:var(--navy);font-size:.91rem;font-weight:700}
+.form .quote-label input,.form .quote-label select,.form textarea{font-size:16px;font-weight:400;color:#183654;background:white;width:100%;min-width:0}
+.form .quote-group .field-help{margin:0}
+.form .address-row{display:grid;grid-template-columns:minmax(0,1fr) 8rem;gap:12px}
+.form .quote-group .service-selector{margin:0}
+.form .quote-group .service-options{margin-top:8px}
+.form .photo-upload-section{margin:4px 0 0}
+.form .photo-upload-section .upload-title{font-size:1.1rem}
+.form :is(input,textarea,select,button){scroll-margin-block:250px 110px}
+@media(max-width:400px){.form .address-row{grid-template-columns:1fr}}
