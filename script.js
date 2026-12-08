@@ -3,14 +3,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const navLinks = document.querySelector(".navlinks");
 
   if (menuButton && navLinks) {
+    menuButton.setAttribute("aria-expanded", "false");
     menuButton.addEventListener("click", () => {
       navLinks.classList.toggle("open");
       const isOpen = navLinks.classList.contains("open");
       menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
     });
 
     navLinks.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
+        menuButton.setAttribute("aria-label", "Open menu");
         navLinks.classList.remove("open");
         menuButton.setAttribute("aria-expanded", "false");
       });
@@ -42,23 +45,41 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  document.querySelectorAll(".track-call").forEach((link) => {
-    link.addEventListener("click", () => {
-      if (typeof gtag === "function") {
-        gtag("event", "phone_click", {event_category: "lead", event_label: link.href});
-      }
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="tel:"], a[href^="sms:"]');
+    if (!link || typeof gtag !== "function") return;
+    gtag("event", link.protocol === "tel:" ? "phone_click" : "sms_click", {
+      event_category: "contact"
     });
   });
 
-  document.querySelectorAll(".quote-track, #quoteForm").forEach((form) => {
-    form.addEventListener("submit", () => {
-      if (typeof gtag === "function") {
-        gtag("event", "generate_lead", {event_category: "lead", event_label: "website_quote_form"});
+  // Keep Web3Forms' native POST and upload handling intact.
+  const key = "quote-return";
+  if (/^\/thank-you(?:\.html)?\/?$/.test(location.pathname)) {
+    const token = location.hash.slice(1);
+    try {
+      const pending = JSON.parse(sessionStorage.getItem(key));
+      if (token && pending?.token === token) {
+        sessionStorage.removeItem(key);
+        history.replaceState(null, "", location.pathname + location.search);
+        if (Date.now() < pending.expires && typeof gtag === "function") {
+          gtag("event", "generate_lead", {event_label: "website_quote_form"});
+        }
       }
-    });
+    } catch { /* Storage may be disabled. */ }
+  }
+
+  window.addEventListener("submit", (event) => {
+    if (event.defaultPrevented || !event.target.matches(".quote-track, #quoteForm")) return;
+    const redirect = event.target.elements.namedItem("redirect");
+    if (!redirect) return;
+    try {
+      const token = crypto.randomUUID();
+      sessionStorage.setItem(key, JSON.stringify({token, expires: Date.now() + 1800000}));
+      redirect.value = redirect.value.split("#")[0] + "#" + token;
+    } catch { /* Leave the original redirect usable. */ }
   });
 });
-
 
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("#quoteForm").forEach((form) => {
