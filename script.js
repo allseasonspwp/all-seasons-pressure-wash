@@ -208,8 +208,9 @@ document.querySelectorAll('form.form').forEach(form => {
     town.setCustomValidity(city && (!/^[a-z][a-z .’-]{2,}$/i.test(city) || !/[a-z]{3}/i.test(city) || /^(test|none|unknown|tbd|town|city|Connecticut)$/i.test(city)) ? 'Enter the full name of the property town.' : '');
     const description = details.value.trim().replace(/\s+/g,' ');
     const words = description.toLowerCase().match(/[a-z0-9]+(?:['’-][a-z0-9]+)*/g) || [];
-    const enough = description.length >= 25 && words.length >= 5 && new Set(words).size >= 4 && /[a-z]{3}/i.test(description);
-    details.setCustomValidity(details.value && !enough ? 'Use at least 25 characters and five words. Tell us what needs cleaning and where.' : '');
+    const readable = words.filter(word => /[aeiouy]/i.test(word) && !/(.)\1{3}|[bcdfghjklmnpqrstvwxz]{6}/i.test(word) && word.length < 24);
+    const enough = readable.length >= 3 && !words.some(word => /^[a-z]{30,}$/i.test(word)) && description.length >= 25 && words.length >= 5 && new Set(words).size >= 4 && /[a-z]{3}/i.test(description);
+    details.setCustomValidity(details.value && !enough ? 'Describe the surface and location in at least five words and 25 characters. Example: Moss covers the back of my roof.' : '');
     phone.setCustomValidity(phone.value && !/^(1)?[0-9]{10}$/.test(phone.value.replace(/[+().\s-]/g,'')) ? 'Enter a 10-digit phone number including the area code.' : '');
     if (boxes.length) boxes[0].setCustomValidity(boxes.some(b => b.checked) ? '' : 'Choose at least one service.');
   }
