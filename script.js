@@ -186,14 +186,21 @@ document.querySelectorAll('form.form').forEach(form => {
   const upload = form.querySelector('.photo-upload-section');
   if (upload) {
 
-    const byText = upload.querySelector('[name="Photos sent by text"]');
+    const noPhoto = upload.querySelector('[name="No photo available"]');
     const sync = () => {
-      const required = !byText?.checked && !upload.querySelector('.filepond--root');
+      const required = !noPhoto?.checked && !upload.querySelector('.filepond--root');
       for (const input of upload.querySelectorAll('input[type=file]')) {
         if (input.required !== required) input.required = required;
       }
     };
-    byText?.addEventListener('change', sync);
+    noPhoto?.addEventListener('change', () => {
+      sync();
+      const message = form.querySelector('.form-message');
+      if (message?.textContent.includes('photo')) {
+        message.textContent = '';
+        message.classList.remove('show','error');
+      }
+    });
     new MutationObserver(sync).observe(upload, {childList:true, subtree:true, attributes:true, attributeFilter:['required']});
     sync();
   }
@@ -223,14 +230,14 @@ document.querySelectorAll('form.form').forEach(form => {
   form.addEventListener('submit', e => {
     validate();
     if (!form.reportValidity()) { e.preventDefault(); e.stopImmediatePropagation(); return; }
-    if (!upload || upload.querySelector('[name="Photos sent by text"]')?.checked) return;
+    if (!upload || upload.querySelector('[name="No photo available"]')?.checked) return;
     const pond = upload.querySelector('.filepond--root');
     const count = pond ? pond.querySelectorAll('.filepond--item:not([data-filepond-item-state*="error"])').length : upload.querySelector('input[type=file]')?.files.length;
     const pending = pond && [...pond.querySelectorAll('.filepond--item')].some(item => /busy|loading|processing$|error|queued/.test(item.dataset.filepondItemState || ''));
     if (!count || pending || !pond) {
       e.preventDefault(); e.stopImmediatePropagation();
       const msg = form.querySelector('.form-message');
-      msg.textContent = !count ? 'Add at least one project photo before requesting a quote.' : 'Wait for the upload to finish. If it fails, text your photos and address to 860-200-1187.';
+      msg.textContent = !count ? 'Attach a photo or check “I don’t have a photo right now.”' : 'Wait for the upload to finish or remove the file and check the box to continue without a photo.';
       msg.classList.add('show','error');
       upload.scrollIntoView({block:'center'});
     }
