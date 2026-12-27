@@ -520,3 +520,11 @@ html{scroll-padding-bottom:100px}
 .form .photo-upload-section .upload-title{font-size:1.1rem}
 .form :is(input,textarea,select,button){scroll-margin-block:250px 110px}
 @media(max-width:400px){.form .address-row{grid-template-columns:1fr}}
+
+/* Responsive logo sizing, stronger text contrast and stable quote anchors. */
+.logo img,.footer-grid img{height:auto}
+.btn:not(.blue):not(.outline):not(.white):not(.secondary){color:var(--navy)}
+.btn.blue{background:#06639f;border-color:#06639f;color:#fff}
+.eyebrow.dark{color:#075d91}
+#window-estimate{scroll-margin-top:17.5rem}
+@media(max-width:800px){#window-estimate{scroll-margin-top:15rem}}

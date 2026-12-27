@@ -4,6 +4,8 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   X-Frame-Options: SAMEORIGIN
   Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Strict-Transport-Security: max-age=86400
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'
 
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
@@ -18,4 +20,7 @@
   Cache-Control: public, max-age=2592000
 
 /*.jpg
+  Cache-Control: public, max-age=2592000
+
+/*.webp
   Cache-Control: public, max-age=2592000
