@@ -528,3 +528,6 @@ html{scroll-padding-bottom:100px}
 .eyebrow.dark{color:#075d91}
 #window-estimate{scroll-margin-top:17.5rem}
 @media(max-width:800px){#window-estimate{scroll-margin-top:15rem}}
+
+/* Chamber membership */
+.chamber-member{display:flex;align-items:center;gap:clamp(1.25rem,4vw,3rem);margin-top:2rem;padding:clamp(1.25rem,3vw,2rem);background:#f3f7fa;border:1px solid #d8e5eb;border-radius:18px}.chamber-member .chamber-badge{flex:0 1 280px;max-width:100%}.chamber-member .chamber-badge img{height:auto;width:100%}.chamber-member h2{font-size:clamp(1.35rem,2.5vw,1.9rem);letter-spacing:-.02em;margin:0 0 .55rem;color:var(--navy)}.chamber-member p{margin:0 0 .6rem}.chamber-member a:not(.chamber-badge){color:#075582;font-weight:700;text-decoration:underline;text-underline-offset:.2em}.chamber-footer a:hover{color:white}.chamber-footer a:focus-visible,.chamber-member a:focus-visible{outline:3px solid var(--orange);outline-offset:4px}@media(max-width:650px){.chamber-member{flex-direction:column;align-items:flex-start}.chamber-member .chamber-badge{flex:auto;width:min(100%,260px)}}

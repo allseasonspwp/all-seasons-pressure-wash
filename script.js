@@ -243,3 +243,6 @@ document.querySelectorAll('form.form').forEach(form => {
     }
   },true);
 });
+
+// Display the membership badge on legacy pages that share this script and footer.
+document.addEventListener("DOMContentLoaded",()=>{const footer=document.querySelector("footer");if(footer&&!footer.querySelector(".chamber-footer"))footer.insertAdjacentHTML("beforeend","<div class=\"container chamber-footer\" style=\"text-align:center;margin:1.25rem auto 0\"><a href=\"https://www.wethersfieldchamber.com/\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Proud member of the Wethersfield Chamber of Commerce – visit the Chamber\" style=\"display:inline-flex;align-items:center;gap:.75rem;flex-wrap:wrap;justify-content:center\"><img src=\"/images/wethersfield-chamber-proud-member.webp\" alt=\"Proud member of the Wethersfield Chamber of Commerce\" width=\"600\" height=\"248\" loading=\"lazy\" decoding=\"async\" style=\"width:200px;height:auto;max-width:100%\"><span style=\"text-decoration:underline;text-underline-offset:.2em\">Wethersfield Chamber of Commerce</span></a></div>");});
